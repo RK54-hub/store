@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Storage 👨‍👩‍👧‍👦</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+	<!-- auth overlay shown before body data -->
+	<div id="auth-overlay" aria-hidden="false">
+		<div id="auth-box" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+			<h3 id="auth-title">Enter password to view page</h3>
+			<input id="auth-pass" type="password" placeholder="Password" autocomplete="off" />
+			<div id="auth-error" aria-live="polite"></div>
+			<button id="auth-submit" type="button">Login</button>
+		</div>
+	</div>
+
+	<div class="protected-content">
+   <div class="ho" style="border: 1px solid black;width: 415px; height: 400px;border-radius: 20px;margin-top: 200px;">
+     <div class="p" style=" display: flex;"><b class="title" >Document Storage 👨‍👩‍👧‍👦</b></div>
+    <div class="l"><button class="appa"><a href="appa.html">Appa</a></button><button class="appa"><a href="amma.html">Amma</a></button> <br><button class="appa"><a href="akka.html">Akka</a></button><button class="appa" id="appa"><a href="Rk.html">RK </a></button></div>
+   </div>
+	</div>
+
+	<script>
+		// minimal auth: password is exactly "rk"
+		(function(){
+			const overlay = document.getElementById('auth-overlay');
+			const passInput = document.getElementById('auth-pass');
+			const submit = document.getElementById('auth-submit');
+			const err = document.getElementById('auth-error');
+			const content = document.querySelector('.protected-content');
+			const CORRECT = 'password'; // <-- restored correct password
+
+			function unlock(){
+				if (passInput.value === CORRECT){
+					overlay.style.display = 'none';
+					// override the CSS rule that hides the protected content
+					content.style.display = 'block';
+					// remove the class so the stylesheet no longer forces display:none
+					content.classList.remove('protected-content');
+					overlay.setAttribute('aria-hidden','true');
+					err.textContent = '';
+				} else {
+					err.textContent = 'Incorrect password';
+					passInput.value = '';
+					passInput.focus();
+				}
+			}
+
+			submit.addEventListener('click', unlock);
+			passInput.addEventListener('keydown', function(e){
+				if (e.key === 'Enter') unlock();
+			});
+
+			// focus the input for convenience
+			passInput.focus();
+
+			// Optional: prevent right-click view-source convenience (not a security)
+			document.addEventListener('contextmenu', function(e){
+				if (overlay.style.display !== 'none') e.preventDefault();
+			});
+		})();
+	</script>
+</body>
+</html>

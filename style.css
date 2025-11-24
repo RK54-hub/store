@@ -1,0 +1,79 @@
+.title{
+  font-size: 40px;
+   margin-left: 0px;
+   margin-top: -20px;
+   text-align: center;
+}
+.p{
+    margin-top: 100px;
+}
+.appa{
+    margin-left: 70px;
+    margin-top: 50px;
+    font-size: 20px;
+    background-color:rgba(245, 219, 188, 0.44);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+}
+a{
+    text-decoration: none;
+    color: black;
+}
+.ml{
+    padding-left: 100px;
+    padding:10px;
+  
+    width: 150px;
+    text-align: center;
+   
+}
+.h{
+    display: flex;
+   justify-content: center;
+   margin-top: 40px;
+}
+img{
+    border-radius: 10px;
+    margin-top: 10px;
+}
+#appa{
+    margin-left: 90px;
+}
+		/* Auth overlay styles */
+		#auth-overlay {
+			position: fixed;
+			inset: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: rgba(0,0,0,0.6);
+			z-index: 9999;
+		}
+		#auth-box {
+			background: #fff;
+			padding: 20px;
+			border-radius: 6px;
+			width: 320px;
+			box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+			text-align: center;
+		}
+		#auth-box input[type="password"]{
+			width: 100%;
+			padding: 8px;
+			margin: 8px 0;
+			box-sizing: border-box;
+		}
+		#auth-box button{
+			padding: 8px 12px;
+		}
+		#auth-error{
+			color: #b00;
+			font-size: 0.9rem;
+			height: 1.2rem;
+		}
+		/* Protected content hidden until auth */
+		.protected-content{ display: none; }
+.l{
+    margin-left: 30px;
+}
